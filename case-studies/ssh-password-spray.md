@@ -33,7 +33,7 @@ I performed a password-spraying test on my Kali Linux VM. I tried one wrong pass
 | 2026-11-28T08:23:45Z | Last failed login |
 
 ## Evidence
-![Failed SSH logins](../screenshots/01-ssh-failures.png)
+![Failed SSH logins](../screenshots/ssh-failures.png)
 
 ## Why the rule fires
 Proposed rule: 5 or more distinct users fail from one source on one host within 5 minutes. This test meets it because multiple failed login attempts were observed to 5 distinct accounts.
