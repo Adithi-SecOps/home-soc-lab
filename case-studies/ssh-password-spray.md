@@ -34,6 +34,15 @@ I performed a password-spraying test on my Kali Linux VM. I tried one wrong pass
 
 ## Evidence
 ![Failed SSH logins](../screenshots/ssh-failures.png)
+Filter failed logins:
+```bash
+sudo journalctl -u ssh --since today -o short-iso | grep "Failed password"
+```
+
+Check for successful logins:
+```bash
+sudo journalctl -u ssh --since today -o short-iso | grep -E "Failed password|Accepted"
+```
 
 ## Why the rule fires
 Proposed rule: 5 or more distinct users fail from one source on one host within 5 minutes. This test meets it because multiple failed login attempts were observed to 5 distinct accounts.
